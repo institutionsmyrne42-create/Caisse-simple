@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caisse Simple</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0f172a" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Caisse Simple</h1>
+      <p class="subtitle">Suivi des ventes et dépenses</p>
+    </header>
+
+    <section class="summary">
+      <div class="card green">
+        <span>Ventes</span>
+        <strong id="totalVentes">0,00 $</strong>
+      </div>
+      <div class="card red">
+        <span>Dépenses</span>
+        <strong id="totalDepenses">0,00 $</strong>
+      </div>
+      <div class="card blue">
+        <span>Bénéfice net</span>
+        <strong id="beneficeNet">0,00 $</strong>
+      </div>
+    </section>
+
+    <form id="entryForm" class="form">
+      <div class="type-toggle">
+        <button type="button" id="btnVente" class="active">+ Vente</button>
+        <button type="button" id="btnDepense">+ Dépense</button>
+      </div>
+      <input type="number" id="amount" step="0.01" min="0.01" placeholder="Montant ($)" required />
+      <input type="text" id="category" placeholder="Catégorie (ex. Coupe, Stock, Loyer)" required />
+      <input type="text" id="note" placeholder="Note (optionnel)" />
+      <button type="submit" class="btn-primary">Enregistrer</button>
+    </form>
+
+    <section class="history">
+      <div class="history-header">
+        <h2>Historique</h2>
+        <button id="exportBtn" class="btn-secondary">Exporter CSV</button>
+      </div>
+      <ul id="list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

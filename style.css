@@ -1,0 +1,110 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+body {
+  background: #0f172a;
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+.app {
+  width: 100%;
+  max-width: 440px;
+  display: grid;
+  gap: 16px;
+}
+header h1 { font-size: 24px; }
+.subtitle { font-size: 13px; color: #94a3b8; }
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.card {
+  background: #1e293b;
+  padding: 12px 10px;
+  border-radius: 12px;
+  display: grid;
+  gap: 4px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.card span { font-size: 11px; color: #cbd5e1; }
+.card strong { font-size: 14px; }
+.card.green strong { color: #4ade80; }
+.card.red strong { color: #f87171; }
+.card.blue strong { color: #38bdf8; }
+
+.form {
+  background: #1e293b;
+  padding: 14px;
+  border-radius: 12px;
+  display: grid;
+  gap: 10px;
+}
+.type-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.type-toggle button {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #cbd5e1;
+  font-weight: 600;
+  cursor: pointer;
+}
+.type-toggle button.active#btnVente { background: #14532d; border-color: #22c55e; color: #fff; }
+.type-toggle button.active#btnDepense { background: #7f1d1d; border-color: #ef4444; color: #fff; }
+
+input {
+  padding: 11px 12px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #fff;
+  font-size: 15px;
+}
+.btn-primary {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #38bdf8;
+  color: #081018;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-secondary {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.history h2 { font-size: 16px; }
+#list { list-style: none; display: grid; gap: 8px; }
+.item {
+  background: #1e293b;
+  padding: 10px 12px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.item-info { display: grid; gap: 2px; }
+.item-cat { font-size: 14px; font-weight: 600; }
+.item-meta { font-size: 12px; color: #94a3b8; }
+.item-right { display: flex; align-items: center; gap: 8px; }
+.amount-vente { color: #4ade80; font-weight: 700; }
+.amount-depense { color: #f87171; font-weight: 700; }
+.del-btn {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 16px;
+}
