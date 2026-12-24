@@ -3,52 +3,137 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Caisse Simple</title>
+  <title>Caisse Simple Pro</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="manifest" href="manifest.json" />
-<meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#0b1020" />
 </head>
 <body>
-  <main class="app">
-    <header>
-      <h1>Caisse Simple</h1>
-      <p class="subtitle">Suivi des ventes et dépenses</p>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icon-192.png" alt="Caisse Simple" class="brand-icon" />
+        <div>
+          <h1>Caisse Simple <span class="badge">PRO</span></h1>
+          <p class="subtitle">Registre de ventes, dépenses &amp; marge</p>
+        </div>
+      </div>
+      <button type="button" id="exportBtn" class="btn-export">Exporter CSV</button>
     </header>
 
-    <section class="summary">
-      <div class="card green">
-        <span>Ventes</span>
-        <strong id="totalVentes">0,00 $</strong>
+    <nav class="tabs" aria-label="Navigation principale">
+      <button type="button" class="tab active" data-tab="dashboard">Tableau</button>
+      <button type="button" class="tab" data-tab="journal">Journal</button>
+      <button type="button" class="tab" data-tab="reports">Rapports</button>
+      <button type="button" class="tab" data-tab="backup">Données</button>
+    </nav>
+
+    <!-- ONGLET TABLEAU DE BORD -->
+    <main id="tab-dashboard" class="panel active">
+      <section class="kpi-grid">
+        <article class="kpi kpi-green">
+          <span class="kpi-label">Ventes totales</span>
+          <strong id="totalVentes" class="kpi-value">0,00 $</strong>
+          <span class="kpi-sub" id="countVentes">0 opération</span>
+        </article>
+        <article class="kpi kpi-red">
+          <span class="kpi-label">Dépenses totales</span>
+          <strong id="totalDepenses" class="kpi-value">0,00 $</strong>
+          <span class="kpi-sub" id="countDepenses">0 opération</span>
+        </article>
+        <article class="kpi kpi-blue">
+          <span class="kpi-label">Bénéfice net</span>
+          <strong id="beneficeNet" class="kpi-value">0,00 $</strong>
+          <span class="kpi-sub" id="marginRate">Marge : 0 %</span>
+        </article>
+      </section>
+
+      <section class="surface ratio-card">
+        <div class="ratio-head">
+          <span>Équilibre ventes / dépenses</span>
+          <strong id="ratioText">0 %</strong>
+        </div>
+        <div class="ratio-bar">
+          <div id="ratioFill" class="ratio-fill"></div>
+        </div>
+      </section>
+
+      <form id="entryForm" class="surface form-card">
+        <div class="form-head">
+          <h2>Nouvelle écriture</h2>
+          <span class="hint">Enregistrement local instantané</span>
+        </div>
+
+        <div class="type-toggle">
+          <button type="button" id="btnVente" class="active">+ Vente</button>
+          <button type="button" id="btnDepense">+ Dépense</button>
+        </div>
+
+        <div class="field-grid">
+          <label class="field">
+            <span>Montant ($)</span>
+            <input type="number" id="amount" step="0.01" min="0.01" placeholder="45.00" required />
+          </label>
+          <label class="field">
+            <span>Catégorie</span>
+            <input type="text" id="category" list="catSuggestions" placeholder="Coupe, Stock, Loyer" required />
+            <datalist id="catSuggestions">
+              <option value="Coupe"></option>
+              <option value="Soins"></option>
+              <option value="Stock"></option>
+              <option value="Loyer"></option>
+              <option value="Transport"></option>
+              <option value="Marketing"></option>
+            </datalist>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Note / Client (optionnel)</span>
+          <input type="text" id="note" placeholder="Ex. Paiement comptant, reçu #12" />
+        </label>
+
+        <button type="submit" class="btn-primary">Enregistrer l'écriture</button>
+      </form>
+    </main>
+
+    <!-- ONGLET JOURNAL -->
+    <section id="tab-journal" class="panel">
+      <div class="surface toolbar">
+        <input type="search" id="searchInput" placeholder="Rechercher catégorie ou note..." />
+        <select id="filterType">
+          <option value="all">Tout</option>
+          <option value="vente">Ventes</option>
+          <option value="depense">Dépenses</option>
+        </select>
       </div>
-      <div class="card red">
-        <span>Dépenses</span>
-        <strong id="totalDepenses">0,00 $</strong>
-      </div>
-      <div class="card blue">
-        <span>Bénéfice net</span>
-        <strong id="beneficeNet">0,00 $</strong>
+      <ul id="list" class="history-list"></ul>
+    </section>
+
+    <!-- ONGLET RAPPORTS -->
+    <section id="tab-reports" class="panel">
+      <div class="surface report-card">
+        <h2>Répartition par catégorie</h2>
+        <div id="categoryBreakdown" class="breakdown"></div>
       </div>
     </section>
 
-    <form id="entryForm" class="form">
-      <div class="type-toggle">
-        <button type="button" id="btnVente" class="active">+ Vente</button>
-        <button type="button" id="btnDepense">+ Dépense</button>
+    <!-- ONGLET DONNÉES / SAUVEGARDE -->
+    <section id="tab-backup" class="panel">
+      <div class="surface backup-card">
+        <h2>Sauvegarde &amp; continuité</h2>
+        <p class="subtitle">Exporte un fichier JSON complet pour restaurer sur un autre appareil ou avant une mise à jour.</p>
+        <div class="backup-actions">
+          <button type="button" id="exportJsonBtn" class="btn-secondary">Exporter JSON</button>
+          <label class="btn-secondary file-label">
+            Importer JSON
+            <input type="file" id="importJsonInput" accept="application/json" hidden />
+          </label>
+        </div>
+        <button type="button" id="clearAllBtn" class="btn-danger">Réinitialiser le registre</button>
       </div>
-      <input type="number" id="amount" step="0.01" min="0.01" placeholder="Montant ($)" required />
-      <input type="text" id="category" placeholder="Catégorie (ex. Coupe, Stock, Loyer)" required />
-      <input type="text" id="note" placeholder="Note (optionnel)" />
-      <button type="submit" class="btn-primary">Enregistrer</button>
-    </form>
-
-    <section class="history">
-      <div class="history-header">
-        <h2>Historique</h2>
-        <button id="exportBtn" class="btn-secondary">Exporter CSV</button>
-      </div>
-      <ul id="list"></ul>
     </section>
-  </main>
+  </div>
 
   <script src="app.js"></script>
 </body>
